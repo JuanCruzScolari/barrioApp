@@ -2,102 +2,386 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Barrio App - Productos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barrio App – Productos</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #F0F4F8;
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(135deg, #1B5E20, #388E3C);
+      color: white;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .back-btn {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: white;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .header-info h2 {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .header-info p {
+      font-size: 12px;
+      opacity: 0.8;
+    }
+
+    /* STORE BANNER */
+    .store-banner {
+      background: white;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+
+    .store-logo {
+      width: 60px;
+      height: 60px;
+      background: #E8F5E9;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+    }
+
+    .store-banner h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 4px;
+    }
+
+    .store-banner p {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 20px;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .badge-open { background: #E8F5E9; color: #2E7D32; }
+    .badge-delivery { background: #E3F2FD; color: #1565C0; margin-left: 4px; }
+
+    /* CATEGORY TABS */
+    .tabs {
+      background: white;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      border-bottom: 2px solid #eee;
+      padding: 0 16px;
+    }
+
+    .tab {
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #777;
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+    }
+
+    .tab.active {
+      color: #1B5E20;
+      border-bottom-color: #1B5E20;
+    }
+
+    /* MAIN */
+    main {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin: 20px 0 10px;
+    }
+
+    /* PRODUCT CARD */
+    .product-card {
+      background: white;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .product-emoji {
+      width: 52px;
+      height: 52px;
+      background: #F1F8E9;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      flex-shrink: 0;
+    }
+
+    .product-details { flex: 1; }
+
+    .product-details h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 2px;
+    }
+
+    .product-details .brand {
+      font-size: 12px;
+      color: #999;
+      margin-bottom: 4px;
+    }
+
+    .product-price {
+      font-size: 16px;
+      font-weight: 800;
+      color: #1B5E20;
+    }
+
+    .out-of-stock .product-price {
+      color: #bbb;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .stock-tag {
+      font-size: 11px;
+      color: #C62828;
+      font-weight: 600;
+    }
+
+    .add-btn {
+      background: #1B5E20;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .add-btn-disabled {
+      background: #e0e0e0;
+      color: #aaa;
+      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* CART FAB */
+    .cart-fab {
+      position: fixed;
+      bottom: 24px;
+      right: 20px;
+      background: #F57C00;
+      color: white;
+      border-radius: 28px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 4px 16px rgba(245,124,0,0.4);
+    }
+
+    .cart-count {
+      background: white;
+      color: #F57C00;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .footer-space { height: 90px; }
+  </style>
 </head>
 <body>
 
-  <p><a href="index.html">← Volver al inicio</a></p>
+  <header>
+    <a href="index.html" class="back-btn">‹</a>
+    <div class="header-info">
+      <h2>Almacén Don Pedro</h2>
+      <p>Belgrano 1234, Barrio Sur</p>
+    </div>
+  </header>
 
-  <h1>Barrio App</h1>
-  <h2>Almacén Don Pedro — Productos disponibles</h2>
+  <div class="store-banner">
+    <div class="store-logo">🛒</div>
+    <div>
+      <h3>Almacén Don Pedro</h3>
+      <p>⏰ Abierto hoy hasta las 22:00 hs</p>
+      <span class="badge badge-open">● Abierto</span>
+      <span class="badge badge-delivery">🛵 Envío disponible</span>
+    </div>
+  </div>
 
-  <hr>
+  <div class="tabs">
+    <a href="#" class="tab active">Todos</a>
+    <a href="#" class="tab">Lácteos</a>
+    <a href="#" class="tab">Almacén</a>
+    <a href="#" class="tab">Bebidas</a>
+    <a href="#" class="tab">Limpieza</a>
+  </div>
 
-  <h3>Lácteos</h3>
-  <table border="1">
-    <tr>
-      <th>Producto</th>
-      <th>Precio</th>
-      <th>Stock</th>
-      <th>Acción</th>
-    </tr>
-    <tr>
-      <td>Leche entera 1L (La Serenísima)</td>
-      <td>$1.200</td>
-      <td>Disponible</td>
-      <td><a href="carrito.html">Agregar al carrito</a></td>
-    </tr>
-    <tr>
-      <td>Yogur natural 200g</td>
-      <td>$850</td>
-      <td>Disponible</td>
-      <td><a href="carrito.html">Agregar al carrito</a></td>
-    </tr>
-    <tr>
-      <td>Queso cremoso 1/4 kg</td>
-      <td>$2.100</td>
-      <td>Disponible</td>
-      <td><a href="carrito.html">Agregar al carrito</a></td>
-    </tr>
-  </table>
+  <main>
 
-  <br>
+    <p class="section-title">🧀 Lácteos</p>
 
-  <h3>Almacén / Secos</h3>
-  <table border="1">
-    <tr>
-      <th>Producto</th>
-      <th>Precio</th>
-      <th>Stock</th>
-      <th>Acción</th>
-    </tr>
-    <tr>
-      <td>Arroz largo fino 1kg</td>
-      <td>$980</td>
-      <td>Disponible</td>
-      <td><a href="carrito.html">Agregar al carrito</a></td>
-    </tr>
-    <tr>
-      <td>Fideos spaghetti 500g</td>
-      <td>$750</td>
-      <td>Disponible</td>
-      <td><a href="carrito.html">Agregar al carrito</a></td>
-    </tr>
-    <tr>
-      <td>Aceite girasol 900ml</td>
-      <td>$2.400</td>
-      <td>Sin stock</td>
-      <td>No disponible</td>
-    </tr>
-  </table>
+    <div class="product-card">
+      <div class="product-emoji">🥛</div>
+      <div class="product-details">
+        <h4>Leche entera 1L</h4>
+        <div class="brand">La Serenísima</div>
+        <div class="product-price">$1.200</div>
+      </div>
+      <a href="carrito.html" class="add-btn">+</a>
+    </div>
 
-  <br>
+    <div class="product-card">
+      <div class="product-emoji">🫙</div>
+      <div class="product-details">
+        <h4>Yogur natural 200g</h4>
+        <div class="brand">Danone</div>
+        <div class="product-price">$850</div>
+      </div>
+      <a href="carrito.html" class="add-btn">+</a>
+    </div>
 
-  <h3>Bebidas</h3>
-  <table border="1">
-    <tr>
-      <th>Producto</th>
-      <th>Precio</th>
-      <th>Stock</th>
-      <th>Acción</th>
-    </tr>
-    <tr>
-      <td>Agua mineral 1.5L</td>
-      <td>$650</td>
-      <td>Disponible</td>
-      <td><a href="carrito.html">Agregar al carrito</a></td>
-    </tr>
-    <tr>
-      <td>Gaseosa Coca-Cola 1.5L</td>
-      <td>$1.800</td>
-      <td>Disponible</td>
-      <td><a href="carrito.html">Agregar al carrito</a></td>
-    </tr>
-  </table>
+    <div class="product-card">
+      <div class="product-emoji">🧀</div>
+      <div class="product-details">
+        <h4>Queso cremoso 1/4 kg</h4>
+        <div class="brand">La Paulina</div>
+        <div class="product-price">$2.100</div>
+      </div>
+      <a href="carrito.html" class="add-btn">+</a>
+    </div>
 
-  <hr>
+    <p class="section-title">🌾 Almacén / Secos</p>
 
-  <p><a href="carrito.html">Ver carrito de compras</a></p>
+    <div class="product-card">
+      <div class="product-emoji">🍚</div>
+      <div class="product-details">
+        <h4>Arroz largo fino 1kg</h4>
+        <div class="brand">Gallo Oro</div>
+        <div class="product-price">$980</div>
+      </div>
+      <a href="carrito.html" class="add-btn">+</a>
+    </div>
+
+    <div class="product-card">
+      <div class="product-emoji">🍝</div>
+      <div class="product-details">
+        <h4>Fideos spaghetti 500g</h4>
+        <div class="brand">Matarazzo</div>
+        <div class="product-price">$750</div>
+      </div>
+      <a href="carrito.html" class="add-btn">+</a>
+    </div>
+
+    <div class="product-card out-of-stock">
+      <div class="product-emoji">🫙</div>
+      <div class="product-details">
+        <h4>Aceite girasol 900ml</h4>
+        <div class="brand">Cocinero</div>
+        <div class="product-price">Sin stock</div>
+        <div class="stock-tag">✕ No disponible hoy</div>
+      </div>
+      <div class="add-btn-disabled">−</div>
+    </div>
+
+    <p class="section-title">🥤 Bebidas</p>
+
+    <div class="product-card">
+      <div class="product-emoji">💧</div>
+      <div class="product-details">
+        <h4>Agua mineral 1.5L</h4>
+        <div class="brand">Villavicencio</div>
+        <div class="product-price">$650</div>
+      </div>
+      <a href="carrito.html" class="add-btn">+</a>
+    </div>
+
+    <div class="product-card">
+      <div class="product-emoji">🥤</div>
+      <div class="product-details">
+        <h4>Coca-Cola 1.5L</h4>
+        <div class="brand">Coca-Cola</div>
+        <div class="product-price">$1.800</div>
+      </div>
+      <a href="carrito.html" class="add-btn">+</a>
+    </div>
+
+    <div class="footer-space"></div>
+  </main>
+
+  <a href="carrito.html" class="cart-fab">
+    🛒 Ver carrito <div class="cart-count">3</div>
+  </a>
 
 </body>
 </html>

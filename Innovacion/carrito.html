@@ -2,77 +2,376 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Barrio App - Carrito de Compra</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barrio App – Carrito</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #F0F4F8;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1B5E20, #388E3C);
+      color: white;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .back-btn {
+      background: rgba(255,255,255,0.2);
+      color: white;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .header-info h2 { font-size: 17px; font-weight: 700; }
+    .header-info p  { font-size: 12px; opacity: 0.8; }
+
+    main {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* STORE LABEL */
+    .store-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: white;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      font-size: 14px;
+      color: #333;
+      font-weight: 600;
+    }
+
+    .store-label span { font-size: 22px; }
+
+    /* ITEM CARD */
+    .item-card {
+      background: white;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .item-emoji {
+      width: 48px;
+      height: 48px;
+      background: #F1F8E9;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .item-info { flex: 1; }
+
+    .item-info h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 2px;
+    }
+
+    .item-info .unit-price {
+      font-size: 12px;
+      color: #999;
+    }
+
+    .item-right { text-align: right; }
+
+    .item-subtotal {
+      font-size: 15px;
+      font-weight: 800;
+      color: #1B5E20;
+      margin-bottom: 6px;
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #E8F5E9;
+      color: #1B5E20;
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .qty-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: #333;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    /* DELIVERY OPTIONS */
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin: 20px 0 10px;
+    }
+
+    .option-card {
+      background: white;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+
+    .option-card.selected {
+      border-color: #1B5E20;
+      background: #F1F8E9;
+    }
+
+    .option-icon {
+      font-size: 26px;
+    }
+
+    .option-info { flex: 1; }
+    .option-info h4 { font-size: 14px; font-weight: 700; color: #1a1a1a; margin-bottom: 2px; }
+    .option-info p  { font-size: 12px; color: #777; }
+
+    .option-price {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1B5E20;
+    }
+
+    .radio-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid #1B5E20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .radio-dot.filled::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      background: #1B5E20;
+      border-radius: 50%;
+      display: block;
+    }
+
+    /* SUMMARY BOX */
+    .summary-box {
+      background: white;
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .summary-row.total {
+      border-top: 2px solid #eee;
+      margin-top: 8px;
+      padding-top: 14px;
+      font-size: 17px;
+      font-weight: 800;
+      color: #1a1a1a;
+    }
+
+    .summary-row.total span:last-child { color: #1B5E20; }
+
+    /* CTA BUTTON */
+    .cta-wrap {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      padding: 14px 20px 24px;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+    }
+
+    .cta-btn {
+      display: block;
+      background: #F57C00;
+      color: white;
+      text-align: center;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 16px;
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(245,124,0,0.35);
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .footer-space { height: 90px; }
+  </style>
 </head>
 <body>
 
-  <p><a href="productos.html">← Seguir comprando</a></p>
+  <header>
+    <a href="productos.html" class="back-btn">‹</a>
+    <div class="header-info">
+      <h2>Mi Carrito</h2>
+      <p>3 productos seleccionados</p>
+    </div>
+  </header>
 
-  <h1>Barrio App</h1>
-  <h2>Mi Carrito de Compra</h2>
-  <p>Comercio: <strong>Almacén Don Pedro</strong></p>
+  <main>
 
-  <hr>
+    <div class="store-label">
+      <span>🛒</span> Almacén Don Pedro
+    </div>
 
-  <h3>Productos seleccionados</h3>
+    <!-- ITEMS -->
+    <div class="item-card">
+      <div class="item-emoji">🥛</div>
+      <div class="item-info">
+        <h4>Leche entera 1L</h4>
+        <div class="unit-price">$1.200 c/u</div>
+      </div>
+      <div class="item-right">
+        <div class="item-subtotal">$2.400</div>
+        <div class="qty-control">
+          <button class="qty-btn">−</button>
+          <span class="qty-value">2</span>
+          <button class="qty-btn">+</button>
+        </div>
+      </div>
+    </div>
 
-  <table border="1">
-    <tr>
-      <th>Producto</th>
-      <th>Precio unitario</th>
-      <th>Cantidad</th>
-      <th>Subtotal</th>
-      <th>Acción</th>
-    </tr>
-    <tr>
-      <td>Leche entera 1L</td>
-      <td>$1.200</td>
-      <td>2</td>
-      <td>$2.400</td>
-      <td>[Quitar]</td>
-    </tr>
-    <tr>
-      <td>Arroz largo fino 1kg</td>
-      <td>$980</td>
-      <td>1</td>
-      <td>$980</td>
-      <td>[Quitar]</td>
-    </tr>
-    <tr>
-      <td>Agua mineral 1.5L</td>
-      <td>$650</td>
-      <td>3</td>
-      <td>$1.950</td>
-      <td>[Quitar]</td>
-    </tr>
-  </table>
+    <div class="item-card">
+      <div class="item-emoji">🍚</div>
+      <div class="item-info">
+        <h4>Arroz largo fino 1kg</h4>
+        <div class="unit-price">$980 c/u</div>
+      </div>
+      <div class="item-right">
+        <div class="item-subtotal">$980</div>
+        <div class="qty-control">
+          <button class="qty-btn">−</button>
+          <span class="qty-value">1</span>
+          <button class="qty-btn">+</button>
+        </div>
+      </div>
+    </div>
 
-  <hr>
+    <div class="item-card">
+      <div class="item-emoji">💧</div>
+      <div class="item-info">
+        <h4>Agua mineral 1.5L</h4>
+        <div class="unit-price">$650 c/u</div>
+      </div>
+      <div class="item-right">
+        <div class="item-subtotal">$1.950</div>
+        <div class="qty-control">
+          <button class="qty-btn">−</button>
+          <span class="qty-value">3</span>
+          <button class="qty-btn">+</button>
+        </div>
+      </div>
+    </div>
 
-  <h3>Resumen</h3>
-  <p>Subtotal de productos: <strong>$5.330</strong></p>
-  <p>Costo de envío: <strong>$500</strong></p>
-  <p>
-    <strong>TOTAL A PAGAR: $5.830</strong>
-  </p>
+    <!-- DELIVERY OPTIONS -->
+    <p class="section-title">Modalidad de entrega</p>
 
-  <hr>
+    <div class="option-card selected">
+      <div class="option-icon">🛵</div>
+      <div class="option-info">
+        <h4>Envío a domicilio</h4>
+        <p>Hoy entre 18:00 y 21:00 hs</p>
+      </div>
+      <div class="option-price">$500</div>
+      <div class="radio-dot filled"></div>
+    </div>
 
-  <h3>Opciones de retiro</h3>
-  <p>
-    <input type="radio" name="retiro" id="envio" checked>
-    <label for="envio">Envío a domicilio (costo: $500)</label>
-  </p>
-  <p>
-    <input type="radio" name="retiro" id="retiro">
-    <label for="retiro">Retiro en el local (sin costo)</label>
-  </p>
+    <div class="option-card">
+      <div class="option-icon">🏪</div>
+      <div class="option-info">
+        <h4>Retiro en el local</h4>
+        <p>Belgrano 1234 — desde las 15:00 hs</p>
+      </div>
+      <div class="option-price">Gratis</div>
+      <div class="radio-dot"></div>
+    </div>
 
-  <hr>
+    <!-- SUMMARY -->
+    <div class="summary-box">
+      <div class="summary-row">
+        <span>Subtotal productos</span>
+        <span>$5.330</span>
+      </div>
+      <div class="summary-row">
+        <span>Costo de envío</span>
+        <span>$500</span>
+      </div>
+      <div class="summary-row total">
+        <span>Total</span>
+        <span>$5.830</span>
+      </div>
+    </div>
 
-  <p>
-    <a href="envio-pago.html">Continuar con datos de envío y pago →</a>
-  </p>
+    <div class="footer-space"></div>
+  </main>
+
+  <div class="cta-wrap">
+    <a href="envio-pago.html" class="cta-btn">Continuar con el pago →</a>
+  </div>
 
 </body>
 </html>
