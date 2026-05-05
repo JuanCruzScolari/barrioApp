@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Barrio App - Envío y Pago</title>
+</head>
+<body>
+
+  <p><a href="carrito.html">← Volver al carrito</a></p>
+
+  <h1>Barrio App</h1>
+  <h2>Detalle de Envío y Pago</h2>
+
+  <hr>
+
+  <h3>1. Datos de entrega</h3>
+
+  <p>
+    <label for="nombre">Nombre completo:</label><br>
+    <input type="text" id="nombre" name="nombre" placeholder="Ej: María González">
+  </p>
+  <p>
+    <label for="direccion">Dirección:</label><br>
+    <input type="text" id="direccion" name="direccion" placeholder="Ej: Belgrano 1234">
+  </p>
+  <p>
+    <label for="barrio">Barrio:</label><br>
+    <input type="text" id="barrio" name="barrio" placeholder="Ej: Barrio Sur">
+  </p>
+  <p>
+    <label for="tel">Teléfono de contacto:</label><br>
+    <input type="text" id="tel" name="tel" placeholder="Ej: 342-4567890">
+  </p>
+  <p>
+    <label for="nota">Nota para el comerciante (opcional):</label><br>
+    <textarea id="nota" name="nota" rows="3" cols="40" placeholder="Ej: Dejar con el vecino si no estoy"></textarea>
+  </p>
+
+  <hr>
+
+  <h3>2. Horario de entrega preferido</h3>
+  <p>
+    <input type="radio" name="horario" id="h1">
+    <label for="h1">Mañana (8:00 - 12:00)</label>
+  </p>
+  <p>
+    <input type="radio" name="horario" id="h2" checked>
+    <label for="h2">Tarde (14:00 - 18:00)</label>
+  </p>
+  <p>
+    <input type="radio" name="horario" id="h3">
+    <label for="h3">Noche (18:00 - 21:00)</label>
+  </p>
+
+  <hr>
+
+  <h3>3. Forma de pago</h3>
+  <p>
+    <input type="radio" name="pago" id="efectivo" checked>
+    <label for="efectivo">Efectivo al recibir</label>
+  </p>
+  <p>
+    <input type="radio" name="pago" id="transferencia">
+    <label for="transferencia">Transferencia bancaria (CVU/CBU)</label>
+  </p>
+  <p>
+    <input type="radio" name="pago" id="mercadopago">
+    <label for="mercadopago">Mercado Pago (link de pago)</label>
+  </p>
+
+  <hr>
+
+  <h3>Resumen del pedido</h3>
+  <p>Comercio: <strong>Almacén Don Pedro</strong></p>
+  <p>Subtotal productos: $5.330</p>
+  <p>Costo de envío: $500</p>
+  <p><strong>TOTAL: $5.830</strong></p>
+
+  <hr>
+
+  <p>
+    Al confirmar, el comerciante recibirá tu pedido y te contactará para coordinar la entrega.
+  </p>
+
+  <p>
+    <button type="button">Confirmar pedido</button>
+  </p>
+
+  <hr>
+
+  <p><em>Barrio App — Conectamos vecinos con comercios locales de Santa Fe</em></p>
+
+</body>
+</html>
